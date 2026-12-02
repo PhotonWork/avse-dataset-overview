@@ -17,6 +17,7 @@
     <nav aria-label="Main navigation">
       <a href="#datasets" data-en="Datasets" data-zh="数据集">Datasets</a>
       <a href="#protocol" data-en="Protocol" data-zh="采集与评测">Protocol</a>
+      <a href="#demos" data-en="Demos" data-zh="试听">Demos</a>
       <a href="#formats" data-en="Formats" data-zh="数据格式">Formats</a>
       <a href="#access" data-en="Access" data-zh="访问说明">Access</a>
     </nav>
@@ -78,7 +79,7 @@
     </section>
     <section id="formats" class="container section">
       <p class="eyebrow" data-en="04 / FORMAT PREVIEW" data-zh="04 / 数据格式预览">04 / FORMAT PREVIEW</p>
-      <div class="format-grid"><div><h2 data-en="One key connects the modalities." data-zh="一个索引，连接不同模态。">One key connects the modalities.</h2><p data-en="Real2mix packages a mixture with two speaker-aligned mouth tracks and target transcripts. VoxBlink2-AVSE links each training waveform to a mouth track and an identity key." data-zh="Real2mix 将混合音频、两条按说话人对齐的唇部轨迹和目标文本关联。VoxBlink2-AVSE 将每条训练音频与唇部轨迹、身份索引关联。">Real2mix packages a mixture with two speaker-aligned mouth tracks and target transcripts. VoxBlink2-AVSE links each training waveform to a mouth track and an identity key.</p><dl class="specs"><div><dt data-en="Audio" data-zh="音频">Audio</dt><dd>WAV · 16 kHz · mono</dd></div><div><dt data-en="Mouth ROI" data-zh="唇部 ROI">Mouth ROI</dt><dd>NPZ · grayscale · T × 96 × 96</dd></div><div><dt data-en="Metadata" data-zh="元数据">Metadata</dt><dd>JSONL · clip / identity / target keys</dd></div></dl><p class="small" data-en="Illustrative layout only. No personal media or complete dataset files are hosted on this site." data-zh="右侧仅为结构示意。本网站不托管可识别个人的媒体或完整数据集文件。">Illustrative layout only. No personal media or complete dataset files are hosted on this site.</p></div>
+      <div class="format-grid"><div><h2 data-en="One key connects the modalities." data-zh="一个索引，连接不同模态。">One key connects the modalities.</h2><p data-en="Real2mix packages a mixture with two speaker-aligned mouth tracks and target transcripts. VoxBlink2-AVSE links each training waveform to a mouth track and an identity key." data-zh="Real2mix 将混合音频、两条按说话人对齐的唇部轨迹和目标文本关联。VoxBlink2-AVSE 将每条训练音频与唇部轨迹、身份索引关联。">Real2mix packages a mixture with two speaker-aligned mouth tracks and target transcripts. VoxBlink2-AVSE links each training waveform to a mouth track and an identity key.</p><dl class="specs"><div><dt data-en="Audio" data-zh="音频">Audio</dt><dd>WAV · 16 kHz · mono</dd></div><div><dt data-en="Mouth ROI" data-zh="唇部 ROI">Mouth ROI</dt><dd>NPZ · grayscale · T × 96 × 96</dd></div><div><dt data-en="Metadata" data-zh="元数据">Metadata</dt><dd>JSONL · clip / identity / target keys</dd></div></dl><p class="small" data-en="Illustrative layout only. Selected audio and mouth-crop examples appear in the demo section; complete data are hosted on Hugging Face." data-zh="右侧仅为结构示意。试听区展示选取的音频和口部图，完整数据托管于 Hugging Face。">Illustrative layout only. Selected audio and mouth-crop examples appear in the demo section; complete data are hosted on Hugging Face.</p></div>
       <div class="code-card"><div class="code-label" data-en="REAL2MIX · ILLUSTRATIVE RECORD" data-zh="REAL2MIX · 记录结构示意">REAL2MIX · ILLUSTRATIVE RECORD</div><pre><code>clip_id/
 ├── clip.wav          shared mixture
 ├── clip.avi          synchronized video
@@ -95,6 +96,31 @@ metadata.jsonl
   "text_s2": "target 2 transcript",
   "evaluation_eligible": true
 }</code></pre><p data-en="The packaged release uses tar shards and metadata manifests; this view groups the related members for readability." data-zh="打包格式使用 tar 分片与元数据清单；这里将关联成员归在一起，便于阅读。">The packaged release uses tar shards and metadata manifests; this view groups the related members for readability.</p></div></div>
+    </section>
+    <section id="demos" class="container section" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <p class="eyebrow" data-en="LISTEN AND COMPARE" data-zh="分离效果试听">LISTEN AND COMPARE</p>
+        <h2 id="demo-title" data-en="One mixture. Two visual targets." data-zh="同一段混合语音，两个视觉目标。">One mixture. Two visual targets.</h2>
+        <p data-en="Listen to the mixture, then compare the two target outputs from each system. B1 and X1 use the same frozen ResNet visual features, with adapter conditioning and early fusion respectively." data-zh="先听原始混合，再比较各系统的两路目标输出。B1 与 X1 使用相同的冻结 ResNet 视觉特征，分别采用适配器条件注入和早期融合。">Listen to the mixture, then compare the two target outputs from each system. B1 and X1 use the same frozen ResNet visual features, with adapter conditioning and early fusion respectively.</p>
+      </div>
+      <div class="demo-card">
+        <div class="demo-heading"><h3 data-en="A listening-selected example" data-zh="经试听选取的案例">A listening-selected example</h3><span class="tag">r2m_s042_c00025 · 4 s · 0.5 m</span></div>
+        <div class="demo-mixture"><h4 id="mixture-label" data-en="Original mixture" data-zh="原始混合语音">Original mixture</h4><audio controls preload="none" aria-labelledby="mixture-label" src="demos/mixture.wav"></audio></div>
+        <div class="demo-targets">
+          <article><h4 data-en="Target 1 · s1" data-zh="目标 1 · s1">Target 1 · s1</h4><img src="demos/s1-mouth.png" width="288" height="96" loading="lazy" alt="Target 1 mouth crops at 0.8, 2.0 and 3.2 seconds"><p class="small" data-en="Reference transcript" data-zh="参考转写">Reference transcript</p><p lang="zh-CN">很多城市的验车线都采用了高科技的设备</p></article>
+          <article><h4 data-en="Target 2 · s2" data-zh="目标 2 · s2">Target 2 · s2</h4><img src="demos/s2-mouth.png" width="288" height="96" loading="lazy" alt="Target 2 mouth crops at 0.8, 2.0 and 3.2 seconds"><p class="small" data-en="Reference transcript" data-zh="参考转写">Reference transcript</p><p lang="zh-CN">损伤严重的自行车报料</p></article>
+        </div>
+        <div class="demo-system"><h4 data-en="B1 · Adapter conditioning" data-zh="B1 · 适配器条件注入">B1 · Adapter conditioning</h4><div class="demo-outputs">
+          <div><p id="b1-s1" data-en="B1 → Target 1" data-zh="B1 → 目标 1">B1 → Target 1</p><audio controls preload="none" aria-labelledby="b1-s1" src="demos/B1-s1.wav"></audio></div>
+          <div><p id="b1-s2" data-en="B1 → Target 2" data-zh="B1 → 目标 2">B1 → Target 2</p><audio controls preload="none" aria-labelledby="b1-s2" src="demos/B1-s2.wav"></audio></div>
+        </div></div>
+        <div class="demo-system"><h4 data-en="X1 · Early fusion" data-zh="X1 · 早期融合">X1 · Early fusion</h4><div class="demo-outputs">
+          <div><p id="x1-s1" data-en="X1 → Target 1" data-zh="X1 → 目标 1">X1 → Target 1</p><audio controls preload="none" aria-labelledby="x1-s1" src="demos/X1-s1.wav"></audio></div>
+          <div><p id="x1-s2" data-en="X1 → Target 2" data-zh="X1 → 目标 2">X1 → Target 2</p><audio controls preload="none" aria-labelledby="x1-s2" src="demos/X1-s2.wav"></audio></div>
+        </div></div>
+        <p class="small" data-en="This is one author-listened example selected from six candidates, not an estimate of overall success. Mouth crops show frames at 0.8, 2.0 and 3.2 seconds. Each audio track receives only a constant gain to peak 0.85 and PCM16 encoding; no denoising or trimming is applied. Loudness is therefore not directly comparable across tracks." data-zh="此例从六个候选中经作者试听选出，不代表整体成功率。口部图对应 0.8、2.0 和 3.2 秒。试听音频仅分别施加恒定增益至峰值 0.85 并转为 PCM16，未降噪或截取；因此不能直接比较各路音量大小。">This is one author-listened example selected from six candidates, not an estimate of overall success. Mouth crops show frames at 0.8, 2.0 and 3.2 seconds. Each audio track receives only a constant gain to peak 0.85 and PCM16 encoding; no denoising or trimming is applied. Loudness is therefore not directly comparable across tracks.</p>
+        <p class="small"><a href="demos/manifest.json" data-en="Audio provenance and processing record" data-zh="音频来源与处理记录">Audio provenance and processing record</a> · CC BY-NC 4.0</p>
+      </div>
     </section>
     <section id="access" class="container section">
       <div class="access-card"><div><p class="eyebrow" data-en="DATA ACCESS" data-zh="数据访问">DATA ACCESS</p><h2 data-en="Real2mix is available for download." data-zh="Real2mix 已开放下载。">Real2mix is available for download.</h2><p data-en="Download 31 archive shards (32.91 GB / 30.65 GiB), metadata, checksums, and a loading helper from Hugging Face. No access request is required. VoxBlink2-AVSE upstream media are not redistributed." data-zh="可从 Hugging Face 下载 31 个数据分卷（32.91 GB / 30.65 GiB）、元数据、校验清单和加载脚本，无需申请访问权限。VoxBlink2-AVSE 不重新分发上游音视频。">Download 31 archive shards (32.91 GB / 30.65 GiB), metadata, checksums, and a loading helper from Hugging Face. No access request is required. VoxBlink2-AVSE upstream media are not redistributed.</p><a class="button" href="https://huggingface.co/datasets/phot0nqqq/Real2mix" data-en="Download Real2mix ↗" data-zh="下载 Real2mix ↗">Download Real2mix ↗</a><p><a href="https://huggingface.co/datasets/phot0nqqq/Real2mix/tree/main" data-en="Browse files and checksums" data-zh="查看文件与校验清单">Browse files and checksums</a></p></div><span class="access-status" data-en="PUBLIC · CC BY-NC 4.0" data-zh="已公开 · CC BY-NC 4.0">PUBLIC · CC BY-NC 4.0</span></div>

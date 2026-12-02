@@ -1,0 +1,58 @@
+{
+  "clip_id": "r2m_s042_c00025",
+  "license": "CC BY-NC 4.0",
+  "selection": "One author-listened example selected from six candidates; not a success-rate estimate.",
+  "processing": "Each waveform receives a constant gain to peak 0.85 and PCM16 encoding; no denoising or trimming.",
+  "mouth_frame_times_seconds": [
+    0.8,
+    2.0,
+    3.2
+  ],
+  "files": [
+    {
+      "file": "mixture.wav",
+      "source_sha256": "b229cb4530482fd44eca2c27ebcb69f257a4b66e170024591114a5a3bc834f11",
+      "sha256": "58614ba7a1d50049bcae4f24b00327ea118d95ec0908afefe144bb8ff7c61479",
+      "gain": 6.032661901667749,
+      "sample_rate": 16000,
+      "samples": 64000,
+      "duration": 4.0
+    },
+    {
+      "file": "B1-s1.wav",
+      "source_sha256": "3712faca82bdc53b423d2f29e380b660fe1277c7bf80cd14866fc6f24fab6219",
+      "sha256": "2923804686110945146f2706c0643139eaffb626cd34d178903f5ab102cb93ae",
+      "gain": 0.1540516595012422,
+      "sample_rate": 16000,
+      "samples": 64000,
+      "duration": 4.0
+    },
+    {
+      "file": "B1-s2.wav",
+      "source_sha256": "80a9d32620cdc1d32fafa512c02e8d7b4f6a60467ff7b62dd6547cc4d8df334c",
+      "sha256": "1f0728c73110751a70c3fc458bf61e0b21207de5fa4f389dfa2a2663190da11e",
+      "gain": 0.10304365585075248,
+      "sample_rate": 16000,
+      "samples": 64000,
+      "duration": 4.0
+    },
+    {
+      "file": "X1-s1.wav",
+      "source_sha256": "80d8954fc1fa217f7541e9a2cfecf2046cc7281f235a3c0e4d30ed5c11db7b6c",
+      "sha256": "320370ec1d58a6678ab1419f78bdd6a8c69a36a4b10f161336b9ee2d5a57989b",
+      "gain": 0.18750240744498217,
+      "sample_rate": 16000,
+      "samples": 64000,
+      "duration": 4.0
+    },
+    {
+      "file": "X1-s2.wav",
+      "source_sha256": "9a9219949efe3a27dff6eb0ac3312eb01f7d756bcf673395754e8449952f0f4e",
+      "sha256": "b3c7b3e99f28c2a517b283f9925f343f7705410f0dbab6d214205c784ce81f49",
+      "gain": 0.10572646004868005,
+      "sample_rate": 16000,
+      "samples": 64000,
+      "duration": 4.0
+    }
+  ]
+}
